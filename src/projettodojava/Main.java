@@ -43,8 +43,19 @@ public class Main {
                         System.out.println((i + 1) + ". " + taches.get(i));
                     }
                 }
-            } else if (choix == 3) {
-                System.out.println("Suppression en cours de développement...");
+                if (taches.isEmpty()) {
+                    System.out.println("Aucune tâche à supprimer.");
+                } else {
+                    System.out.print("Entrez le numéro de la tâche à supprimer : ");
+                    int numero = scanner.nextInt();
+                    scanner.nextLine();
+                    if (numero >= 1 && numero <= taches.size()) {
+                        String tacheSupprimee = taches.remove(numero - 1);
+                        System.out.println("Tâche supprimée : " + tacheSupprimee);
+                    } else {
+                        System.out.println("Numéro invalide.");
+                    }
+                }
             } else if (choix == 4) {
                 System.out.println("Au revoir !");
             } else {
