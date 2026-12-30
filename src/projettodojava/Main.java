@@ -29,10 +29,26 @@ public class Main {
             choix = scanner.nextInt();
             scanner.nextLine(); // Vide le retour à la ligne
 
-            if (choix == 4) {
+            if (choix == 1) {
+                System.out.print("Entrez le nom de la tâche : ");
+                String nouvelleTache = scanner.nextLine();
+                taches.add(nouvelleTache);
+                System.out.println("Tâche ajoutée !");
+            } else if (choix == 2) {
+                System.out.println("\n--- MES TÂCHES ---");
+                if (taches.isEmpty()) {
+                    System.out.println("Aucune tâche pour le moment.");
+                } else {
+                    for (int i = 0; i < taches.size(); i++) {
+                        System.out.println((i + 1) + ". " + taches.get(i));
+                    }
+                }
+            } else if (choix == 3) {
+                System.out.println("Suppression en cours de développement...");
+            } else if (choix == 4) {
                 System.out.println("Au revoir !");
             } else {
-                System.out.println("Fonctionnalité en cours de développement...");
+                System.out.println("Choix invalide.");
             }
         }
         scanner.close();
